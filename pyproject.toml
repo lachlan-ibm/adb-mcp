@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adb-mcp"
+version = "0.1.0"
+description = "MCP server for Android: device control over adb/fastboot plus firmware dump, analysis and repacking"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.7",
+    "anyio>=4",
+]
+
+[project.optional-dependencies]
+# Downscales screenshots to the size the model actually sees (recommended).
+images = ["pillow>=10"]
+# Faster/better LZ4 and zstd for ramdisk repacking (pure-Python fallbacks are built in).
+fast = ["lz4>=4", "zstandard>=0.22"]
+dev = ["pytest>=8", "pillow>=10"]
+
+[project.scripts]
+adb-mcp = "adb_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
